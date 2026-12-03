@@ -1,11 +1,7 @@
-import type LoginRequestDTO = require("../dtos/LoginDTO");
-import type LoginResponseDTO = require("../dtos/LoginDTO");
-import type UserRepository = require("../repositories/UserRepository");
-import NotFoundError = require("../utils/error");
-import UnauthorizedError = require("../utils/error");
-import error = require("../utils/error");
-import type ITokenService = require("../utils/security");
-import type security = require("../utils/security");
+import type { LoginRequestDTO, LoginResponseDTO } from "../dtos/LoginDTO";
+import type { IUserRepository } from "../repositories/UserRepository";
+import { BadRequestError, NotFoundError, UnauthorizedError } from "../utils/error";
+import type { IPasswordHasher, ITokenService } from "../utils/security";
 
 export interface ILoginService{
     login(dto: LoginRequestDTO): Promise<LoginResponseDTO>;
@@ -13,8 +9,8 @@ export interface ILoginService{
 
 export class LoginService implements ILoginService{
     constructor(
-        private userRepository: UserRepository.IUserRepository,
-        private passwordHasher: security.IPasswordHasher,
+        private userRepository: IUserRepository,
+        private passwordHasher: IPasswordHasher,
         private tokenService: ITokenService
     ){}
 
@@ -22,7 +18,7 @@ export class LoginService implements ILoginService{
         const trimmedEmail = dto.email.trim().toLowerCase()
 
         if(!trimmedEmail || !dto.password){
-            throw new error.BadRequestError("Invalid credentials")
+            throw new BadRequestError("Invalid credentials")
         }
 
         let user = await this.userRepository.findByEmail(trimmedEmail)
@@ -31,7 +27,8 @@ export class LoginService implements ILoginService{
             throw new NotFoundError("User not found")
         }
 
-        if(!this.passwordHasher.compare(dto.password, user.passwordHash)){
+        let isValidPassword = await this.passwordHasher.compare(dto.password, user.passwordHash)
+        if(!isValidPassword){
             throw new UnauthorizedError("Invalid password")
         }
 

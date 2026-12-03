@@ -14,12 +14,12 @@ export interface IUserDocument extends Document<string>{
     createdAt: Date;
 }
 
-export const UserSchema = new Schema<IUserDocument>(
+export const UserSchema: Schema<IUserDocument> = new Schema<IUserDocument>(
     {
         _id: {type: String, required: true},
         email: {type: String, required: true, unique: true},
         passwordHash: {type: String, required: true},
-        createdAt: {type: String, default: Date.now}
+        createdAt: {type: Date, default: Date.now}
     }
 )
 

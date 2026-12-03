@@ -45,6 +45,6 @@ export class JwtTokenService implements ITokenService{
     }
 
     generateToken(payload: TokenPayload): string {
-        return jwt.sign(payload, this.secretKey, this.expiresIn)
+        return jwt.sign(payload, this.secretKey, {expiresIn: this.expiresIn as any})
     }
 }
