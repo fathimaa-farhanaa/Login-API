@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import type { ILoginService } from "../services/LoginService";
+import { ILoginService } from "../services/interfaces/ILoginService";
 
 export class LoginController {
   constructor(private readonly loginService: ILoginService) {}

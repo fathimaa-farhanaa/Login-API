@@ -1,10 +1,6 @@
 import bcrypt from "bcryptjs"
-import jwt from "jsonwebtoken"
-
-export interface IPasswordHasher{
-    hash(password: string): Promise<string>;
-    compare(password: string, hash: string): Promise<boolean>;
-}   
+import jwt from "jsonwebtoken" 
+import { IPasswordHasher, ITokenService } from "./interfaces/ISecurity";
 
 export class BcryptPasswordHash implements IPasswordHasher{
     private readonly saltRounds: number;
@@ -23,13 +19,9 @@ export class BcryptPasswordHash implements IPasswordHasher{
     }
 }
 
-type TokenPayload = {
+export type TokenPayload = {
     id: string;
     email: string;
-}
-
-export interface ITokenService{
-    generateToken(payload: TokenPayload): string;
 }
 
 export class JwtTokenService implements ITokenService{

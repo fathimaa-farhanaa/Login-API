@@ -1,10 +1,6 @@
-import type { IUser, IUserDocument } from "../model/User";
+import { IUser, IUserDocument } from "../model/interfaces/User";
 import { UserModel } from "../model/User";
-
-
-export interface IUserRepository{
-    findByEmail(email: string): Promise<IUser | null>
-}
+import { IUserRepository } from "./interfaces/IUserRepository";
 
 export class UserRepository implements IUserRepository{
     async findByEmail(email: string): Promise<IUser | null> {

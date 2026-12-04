@@ -1,11 +1,8 @@
 import type { LoginRequestDTO, LoginResponseDTO } from "../dtos/LoginDTO";
-import type { IUserRepository } from "../repositories/UserRepository";
+import { IUserRepository } from "../repositories/interfaces/IUserRepository";
 import { BadRequestError, NotFoundError, UnauthorizedError } from "../utils/error";
-import type { IPasswordHasher, ITokenService } from "../utils/security";
-
-export interface ILoginService{
-    login(dto: LoginRequestDTO): Promise<LoginResponseDTO>;
-}
+import { IPasswordHasher, ITokenService } from "../utils/interfaces/ISecurity";
+import { ILoginService } from "./interfaces/ILoginService";
 
 export class LoginService implements ILoginService{
     constructor(
